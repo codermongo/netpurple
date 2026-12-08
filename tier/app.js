@@ -1774,6 +1774,49 @@ function getShareIdFromUrl() {
   return new URLSearchParams(window.location.search).get("share") || "";
 }
 
+// Share-Links: Die Collection ist für alle lesbar und damit auch auflistbar.
+// Deshalb liegt dort nur Chiffrat (AES-256-GCM); der Schlüssel steht im Link
+// hinter dem "#" und erreicht nie einen Server.
+// Format: "v1.<iv>.<chiffrat>" (base64url). Alte Links enthalten reines JSON.
+const SHARE_PREFIX = "v1.";
+
+function bytesToBase64Url(bytes) {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+}
+
+function base64UrlToBytes(value) {
+  const binary = atob(value.replace(/-/g, "+").replace(/_/g, "/"));
+  return Uint8Array.from(binary, (char) => char.charCodeAt(0));
+}
+
+async function encryptSharePayload(text) {
+  const keyBytes = crypto.getRandomValues(new Uint8Array(32));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await crypto.subtle.importKey("raw", keyBytes, "AES-GCM", false, ["encrypt"]);
+  const cipher = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(text));
+  return {
+    payload: `${SHARE_PREFIX}${bytesToBase64Url(iv)}.${bytesToBase64Url(new Uint8Array(cipher))}`,
+    key: bytesToBase64Url(keyBytes)
+  };
+}
+
+async function decryptSharePayload(payload, keyText) {
+  const [ivText, cipherText] = payload.slice(SHARE_PREFIX.length).split(".");
+  const key = await crypto.subtle.importKey("raw", base64UrlToBytes(keyText), "AES-GCM", false, ["decrypt"]);
+  const plain = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: base64UrlToBytes(ivText) },
+    key,
+    base64UrlToBytes(cipherText)
+  );
+  return new TextDecoder().decode(plain);
+}
+
+function getShareKeyFromUrl() {
+  return new URLSearchParams(window.location.hash.slice(1)).get("k") || "";
+}
+
 function setShareError(message) {
   if (elements.shareError) {
     elements.shareError.textContent = message || "";
@@ -1834,6 +1877,8 @@ async function createShare() {
       yt_url: r.yt_url
     }));
 
+    const encrypted = await encryptSharePayload(JSON.stringify(payloadItems));
+
     const doc = await databases.createDocument(
       APPWRITE_DATABASE_ID,
       SHARE_COLLECTION_ID,
@@ -1841,20 +1886,23 @@ async function createShare() {
       {
         category: COVER_API_TYPE,
         title: `${ITEM_LABEL} Tierlist`,
-        payload: JSON.stringify(payloadItems)
+        payload: encrypted.payload
       }
     );
 
     const url = new URL(window.location.href);
     url.search = "";
     url.searchParams.set("share", doc.$id);
+    url.hash = `k=${encrypted.key}`;
 
     if (elements.shareLinkInput) elements.shareLinkInput.value = url.toString();
     if (elements.shareResultField) elements.shareResultField.hidden = false;
     if (elements.shareConfirmBtn) elements.shareConfirmBtn.hidden = true;
     if (elements.shareCopyBtn) elements.shareCopyBtn.hidden = false;
   } catch (error) {
-    setShareError(error?.message || "Could not create share link.");
+    setShareError(error?.code === 401
+      ? "Please sign in to create a share link."
+      : (error?.message || "Could not create share link."));
     if (elements.shareConfirmBtn) {
       elements.shareConfirmBtn.disabled = false;
       elements.shareConfirmBtn.textContent = "Create link";
@@ -1920,9 +1968,20 @@ async function loadSharedList(shareId) {
       return;
     }
 
+    let payload = doc.payload || "[]";
+    if (payload.startsWith(SHARE_PREFIX)) {
+      try {
+        payload = await decryptSharePayload(payload, getShareKeyFromUrl());
+      } catch {
+        renderEmpty("This share link is incomplete — the part after the # is missing or wrong.");
+        setStatus("Could not decrypt the shared list.");
+        return;
+      }
+    }
+
     let items = [];
     try {
-      const parsed = JSON.parse(doc.payload || "[]");
+      const parsed = JSON.parse(payload);
       items = Array.isArray(parsed) ? parsed.map(normalizeSharedItem) : [];
     } catch {
       items = [];

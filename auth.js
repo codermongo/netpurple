@@ -72,17 +72,28 @@ function setReturnTargetFromReferrer() {
   }
 }
 
+// Nur Pfade auf der eigenen Seite zulassen. "//host", "/\host" oder "/.//host"
+// beginnen auch mit "/", führen aber auf fremde Seiten.
+function toSafeReturnPath(value) {
+  if (!value || !value.startsWith("/")) {
+    return "";
+  }
+  try {
+    const url = new URL(value, window.location.origin);
+    if (url.origin !== window.location.origin || url.pathname.startsWith("//")) {
+      return "";
+    }
+    return `${url.pathname}${url.search}${url.hash}`;
+  } catch {
+    return "";
+  }
+}
+
 function getReturnTarget() {
   const params = new URLSearchParams(window.location.search);
-  const paramTarget = params.get("return");
-  if (paramTarget && paramTarget.startsWith("/")) {
-    return paramTarget;
-  }
-  const stored = sessionStorage.getItem("login_return");
-  if (stored && stored.startsWith("/")) {
-    return stored;
-  }
-  return "/";
+  return toSafeReturnPath(params.get("return"))
+    || toSafeReturnPath(sessionStorage.getItem("login_return"))
+    || "/";
 }
 
 function getEmailVerificationTarget() {
