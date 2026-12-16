@@ -1390,3 +1390,11 @@ body:has(#home) .np-cfg-panel { top: calc(1.5rem + 44px + 10px); }
     margin-top: 0.9rem;
   }
 }
+
+/* Startseite: Hover ohne Glow, Icons größer, Spalten näher zusammen */
+.tools-grid--borderless a.tool-card:hover .tool-icon,
+.tools-grid--borderless a.tool-card:focus-visible .tool-icon {
+  filter: none;
+}
+.tools-grid--borderless .tool-icon { font-size: 3.8rem; }
+.tools-grid--borderless { max-width: 860px; }
