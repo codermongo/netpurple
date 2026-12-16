@@ -16,7 +16,7 @@
   let rafId = 0;
   let running = false;
 
-  const ORANGE = ['#8B5CF6', '#3B82F6', '#8B5CF6'];
+  const ORANGE = ['#6366F1'];
 
   function rand(min, max) { return Math.random() * (max - min) + min; }
   function pick(arr) { return arr[(Math.random() * arr.length) | 0]; }

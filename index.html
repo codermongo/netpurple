@@ -11,7 +11,7 @@
     <meta name="author" content="NetPurple">
     <link rel="canonical" href="https://netpurple.net/">
     <meta name="theme-color" content="#121224">
-    <link rel="stylesheet" href="style.css?v=d6111399">
+    <link rel="stylesheet" href="style.css?v=5d398fcf">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -70,10 +70,6 @@
 
     <!-- Theme Toggle Container -->
     <div class="theme-toggle-container">
-        <!-- GitHub Link -->
-        <a href="https://github.com/codermongo/netpurple" class="menu-item-circle visible" aria-label="GitHub" target="_blank" style="text-decoration: none;">
-            <i class="fa-brands fa-github" style="font-size: 24px;"></i>
-        </a>
     </div>
 
     <div class="user-menu auth-only" id="user-menu" role="group" aria-label="Account">
@@ -93,68 +89,48 @@
                 <div class="logo-geometric"></div>
             </div>
             <h1 class="hero-title">NetPurple</h1>
+            <ul class="infos-stats hero-stats" aria-label="Infos">
+                        <li><span class="infos-value" data-stat="loc">&ndash;</span><span class="infos-label">Lines of Code</span></li>
+                        <li><span class="infos-value" data-stat="files">&ndash;</span><span class="infos-label">Files</span></li>
+                        <li><span class="infos-value" data-stat="commits">&ndash;</span><span class="infos-label">Commits</span></li>
+                        <li><span class="infos-value" data-stat="entries">&ndash;</span><span class="infos-label">DB Entries</span></li>
+                    </ul>
             <div class="hero-buttons">
-            </div>
-        </div>
-
-        <!-- Optional: vorhandene Deko beibehalten -->
-        <div class="hero-background">
-            <div class="floating-elements">
-                <div class="floating-element"></div>
-                <div class="floating-element"></div>
-                <div class="floating-element"></div>
-                <div class="floating-element"></div>
             </div>
         </div>
     </section>
 
     <section class="services">
         <div class="container">
-            <div class="tools-grid">
+            <div class="tools-grid tools-grid--borderless">
                 <a class="tool-card" href="/games">
                     <div class="tool-icon"><i class="fa-solid fa-gamepad"></i></div>
                     <h3>Fun Hub</h3>
-                    <p>Our own hub with games, a soundboard, and more.</p>
-                    <span class="tool-button">Visit Hub</span>
                 </a>
 
-                <div class="tool-card tool-card--info">
-                    <div class="tool-icon"><i class="fa-solid fa-chart-simple"></i></div>
-                    <h3>Infos</h3>
-                    <ul class="infos-stats">
-                        <li><span class="infos-value" data-stat="loc">&ndash;</span><span class="infos-label">Lines of Code</span></li>
-                        <li><span class="infos-value" data-stat="files">&ndash;</span><span class="infos-label">Files</span></li>
-                        <li><span class="infos-value" data-stat="commits">&ndash;</span><span class="infos-label">Commits</span></li>
-                        <li><span class="infos-value" data-stat="entries">&ndash;</span><span class="infos-label">DB Entries</span></li>
-                    </ul>
-                </div>
+                <a class="tool-card" href="https://github.com/codermongo/netpurple" target="_blank" rel="noopener">
+                    <div class="tool-icon"><i class="fa-brands fa-github"></i></div>
+                    <h3>GitHub</h3>
+                </a>
 
                 <a class="tool-card" href="/tier">
                     <div class="tool-icon"><i class="fa-solid fa-list-ol"></i></div>
                     <h3>Tierlist</h3>
-                    <p>Browse and rank our anime, series and games collections.</p>
-                    <span class="tool-button">View Tierlists</span>
                 </a>
 
                 <a class="tool-card" href="tools/">
                     <div class="tool-icon"><i class="fa-solid fa-wrench"></i></div>
                     <h3>Tools</h3>
-                    <p>Tools you didn't know you needed.</p>
-                    <span class="tool-button">View Tools</span>
                 </a>
 
                 <a class="tool-card" href="list/">
                     <div class="tool-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
                     <h3>Free stuff</h3>
-                    <p>Free games, anime, films and more.</p>
-                    <span class="tool-button">Search for free stuff</span>
                 </a>
 
                 <a class="tool-card" href="https://docu.netpurple.net">
                     <div class="tool-icon"><i class="fa-solid fa-code"></i></div>
                     <h3>Code & Scripts</h3>
-                    <p>The source code of NetPurple and more.</p>
-                    <span class="tool-button">See Code</span>
                 </a>
 
             </div>
@@ -183,10 +159,10 @@
         </div>
     </section>
 
-    <script src="particles.js?v=aa0fd8e9"></script>
+    <script src="particles.js?v=a6c26a72"></script>
     <script src="https://cdn.jsdelivr.net/npm/appwrite@14.0.1"></script>
     <script src="config.js?v=13a07dde"></script>
-    <script src="auth.js?v=83d31782"></script>
+    <script src="auth.js?v=11f3203a"></script>
     <script src="stats.js?v=b02e8d4b"></script>
 </body>
 </html>

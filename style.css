@@ -1162,3 +1162,231 @@ body.dark-mode .hero-background {
   }
 }
 
+
+/* Startseite: keine Kacheln, lockere Icon-Reihe statt starrem Raster (Schrift unverändert) */
+.services .container {
+  width: 100%;
+}
+
+.tools-grid--plain {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.5rem 3.5rem;
+  max-width: 1000px;
+}
+
+.tools-grid--plain .tool-card,
+.tools-grid--plain .tool-card:hover,
+.tools-grid--plain .tool-card:active {
+  flex: 0 0 140px;
+  padding: 0.5rem 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transform: none;
+  overflow: visible;
+  justify-content: flex-start;
+}
+
+/* Icons exakt ausrichten: gleich große, zentrierte Box pro Icon (Größe unverändert) */
+.tools-grid--plain .tool-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.5rem;
+  line-height: 1;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.tools-grid--plain .tool-icon i {
+  width: 1.25em;
+  text-align: center;
+}
+
+/* Hover: Icon schwebt leicht nach oben und leuchtet sanft */
+.tools-grid--plain .tool-card:hover .tool-icon {
+  transform: translateY(-4px);
+  filter: drop-shadow(0 6px 14px rgba(99, 102, 241, 0.45));
+}
+
+/* Zahlen als ruhige Zeile unter den Icons statt eigener Kachel */
+.home-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2rem 3rem;
+  max-width: 1000px;
+  margin: 3.5rem auto 0;
+  opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  .tools-grid--plain { gap: 2rem 1rem; }
+  .tools-grid--plain .tool-card,
+  .tools-grid--plain .tool-card:hover,
+  .tools-grid--plain .tool-card:active { flex-basis: 42%; }
+  .home-stats { gap: 1rem 2rem; margin-top: 2.5rem; }
+}
+
+/* Test: Startseiten-Kacheln ohne Rand (Inhalt unverändert) */
+.tools-grid--borderless .tool-card,
+.tools-grid--borderless .tool-card:hover,
+.tools-grid--borderless .tool-card:active {
+  border: none;
+  box-shadow: none;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Test: Startseite – Schriftzug und Logo einfarbig #6366F1 statt Verlauf */
+#home .hero-title {
+  background: none;
+  -webkit-text-fill-color: #6366F1;
+  color: #6366F1;
+}
+#home .logo-geometric,
+#home .logo-geometric::after {
+  background: #6366F1;
+}
+
+/* Test: Startseite ohne Beschreibungstexte – Abstände angepasst */
+.tools-grid--borderless {
+  grid-template-rows: auto;
+  gap: 1rem 1.5rem;
+}
+.tools-grid--borderless .tool-card {
+  justify-content: flex-start;
+  padding: 1.25rem 1.5rem;
+}
+.tools-grid--borderless .tool-card h3 {
+  margin-bottom: 1.1rem;
+}
+.tools-grid--borderless .tool-button {
+  margin-top: auto;
+}
+.tools-grid--borderless .tool-button {
+  margin-top: 0;
+}
+.tools-grid--borderless .infos-stats {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0 0.4rem;
+}
+.tools-grid--borderless .infos-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+@media (max-width: 768px) {
+  .tools-grid--borderless .infos-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem 0.6rem;
+  }
+}
+@media (max-width: 768px) {
+  .tools-grid--borderless { gap: 0.25rem; }
+  .tools-grid--borderless .tool-card { padding: 1rem 1.5rem; }
+}
+
+/* Test: Startseite ohne Buttons – Icon + Titel sind der Link */
+.tools-grid--borderless .tool-card h3 { margin-bottom: 0; }
+.tools-grid--borderless .tool-card--info h3 { margin-bottom: 1.1rem; }
+.tools-grid--borderless .tool-icon {
+  font-size: 3.29rem; /* 2.6rem + 2× 12,5 % */
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+.tools-grid--borderless a.tool-card:hover .tool-icon,
+.tools-grid--borderless a.tool-card:focus-visible .tool-icon {
+  transform: translateY(-3px) scale(1.12);
+  filter: drop-shadow(0 0 12px rgba(99, 102, 241, 0.6));
+}
+.tools-grid--borderless a.tool-card:hover h3 { color: #6366F1; }
+.tools-grid--borderless .tool-card--info:hover .tool-icon { transform: none; }
+.tools-grid--borderless a.tool-card {
+  justify-self: center;
+  align-self: start;
+  min-width: 140px;
+}
+/* Stats wieder 2×2 */
+.tools-grid--borderless .infos-stats {
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem 0.6rem;
+}
+.tools-grid--borderless .infos-label { font-size: 0.66rem; letter-spacing: 0.03em; }
+/* Infos ohne Icon/Titel: nur die Zahlen, vertikal mittig zu den Nachbarn */
+.tools-grid--borderless .tool-card--info {
+  align-self: center;
+  justify-content: center;
+}
+
+/* Stats als Zeile unter dem Schriftzug */
+.hero-stats {
+  grid-template-columns: repeat(4, auto);
+  justify-content: center;
+  gap: 0 2.5rem;
+  margin: 0.9rem auto 0;
+}
+.hero-stats .infos-value { font-size: 1.1rem; }
+.hero-stats .infos-label { font-size: 0.6rem; }
+@media (max-width: 480px) {
+  .hero-stats { gap: 0 1.2rem; }
+}
+/* Stats nehmen keinen Platz ein: Logo und Icons bleiben exakt wie vorher */
+.hero-stats {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 0.4rem;
+  white-space: nowrap;
+}
+@media (max-width: 768px) {
+  .hero-stats {
+    position: static;
+    transform: none;
+    margin-top: 0.9rem;
+  }
+}
+
+/* Startseite: Zahnrad und Login-Icon oben rechts ohne Kreis/Rand */
+body:has(#home) .menu-item-circle,
+body:has(#home) .menu-item-circle:hover {
+  background: none;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+/* Startseite: Zahnrad und Login-Icon nebeneinander oben rechts */
+body:has(#home) .menu-item-circle {
+  width: 44px;
+  height: 44px;
+}
+body:has(#home) .np-cfg-gear {
+  top: 1.5rem;
+  right: 1.5rem;
+}
+body:has(#home) .user-login,
+body:has(#home) .user-menu {
+  top: 1.5rem;
+  right: calc(1.5rem + 44px + 4px);
+}
+body:has(#home) .user-menu { height: 44px; }
+body:has(#home) .np-cfg-panel { top: calc(1.5rem + 44px + 10px); }
+@media (max-width: 768px) {
+  body:has(#home) .np-cfg-gear { top: 1rem; right: 1rem; }
+  body:has(#home) .user-login,
+  body:has(#home) .user-menu { top: 1rem; right: calc(1rem + 44px + 4px); }
+  body:has(#home) .np-cfg-panel { top: calc(1rem + 44px + 10px); }
+}
+/* Niedrige Fenster: Stats normal im Fluss, sonst schneidet der Hero sie ab */
+@media (max-height: 820px) {
+  .hero-stats {
+    position: static;
+    transform: none;
+    margin-top: 0.9rem;
+  }
+}
