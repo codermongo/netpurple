@@ -1393,3 +1393,5 @@ body:has(#home) .np-cfg-panel { top: calc(1.5rem + 44px + 10px); }
 /* Startseite: Icons größer, Spalten näher zusammen */
 .tools-grid--borderless .tool-icon { font-size: 3.55rem; }
 .tools-grid--borderless { max-width: 1030px; }
+/* Titel wird beim Hover sanft lila */
+.tools-grid--borderless .tool-card h3 { transition: color 0.35s ease; }
