@@ -1296,12 +1296,11 @@ body.dark-mode .hero-background {
 .tools-grid--borderless .tool-card--info h3 { margin-bottom: 1.1rem; }
 .tools-grid--borderless .tool-icon {
   font-size: 3.29rem; /* 2.6rem + 2× 12,5 % */
-  transition: transform 0.25s ease, filter 0.25s ease;
+  transition: transform 0.25s ease;
 }
 .tools-grid--borderless a.tool-card:hover .tool-icon,
 .tools-grid--borderless a.tool-card:focus-visible .tool-icon {
   transform: translateY(-3px) scale(1.12);
-  filter: drop-shadow(0 0 12px rgba(99, 102, 241, 0.6));
 }
 .tools-grid--borderless a.tool-card:hover h3 { color: #6366F1; }
 .tools-grid--borderless .tool-card--info:hover .tool-icon { transform: none; }
@@ -1391,10 +1390,6 @@ body:has(#home) .np-cfg-panel { top: calc(1.5rem + 44px + 10px); }
   }
 }
 
-/* Startseite: Hover ohne Glow, Icons größer, Spalten näher zusammen */
-.tools-grid--borderless a.tool-card:hover .tool-icon,
-.tools-grid--borderless a.tool-card:focus-visible .tool-icon {
-  filter: none;
-}
+/* Startseite: Icons größer, Spalten näher zusammen */
 .tools-grid--borderless .tool-icon { font-size: 3.55rem; }
 .tools-grid--borderless { max-width: 1030px; }
