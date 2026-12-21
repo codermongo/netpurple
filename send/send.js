@@ -38,9 +38,13 @@ const PurpleSend = (() => {
     return { wrap: await hmac(master, 'purple-send/wrap'), auth: await hmac(master, 'purple-send/auth') };
   }
 
-  /** Fragment -> Datei-Schlüssel k. Mit Passwort: "p" + base64url(k XOR wrap). */
+  /**
+   * Fragment -> Datei-Schlüssel k. Mit Passwort: "p" + base64url(k XOR wrap), also 44 Zeichen. Ohne Passwort sind es
+   * 43 Zeichen, und auch die können mit "p" beginnen: darum zählt die Länge mit.
+   */
   function fileKey(fragment, wrap) {
-    if (fragment.startsWith('p')) {
+    fragment = fragment.replace(/=+$/, '');
+    if (fragment.length === 44 && fragment.startsWith('p')) {
       if (!wrap) throw new Error('Passwort nötig');
       const wrapped = b64decode(fragment.slice(1));
       if (wrapped.length !== 32) throw new Error('Link unvollständig');
