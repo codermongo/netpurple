@@ -1,14 +1,11 @@
-/* NetPurple Send – Optik wie netpurple.net (style.css): schwarz, Partikel, Glas-Karte, Lila-Blau-Verlauf. */
+/* NetPurple Send – Optik wie netpurple.net (style.css): schwarz, Partikel, alles in #6366f1, keine Kacheln. */
 :root {
-  --primary-gradient: linear-gradient(135deg, #8B5CF6, #3B82F6);
   --dark-bg: #0a0a0a;
   --text-primary: #ffffff;
   --text-secondary: #b0b0b0;
-  --accent-purple: #8B5CF6;
   --button-purple: #6366f1;
-  --card-glass-bg: rgba(12, 12, 20, 0.35);
-  --card-glass-hover: rgba(12, 12, 20, 0.42);
-  --card-glass-stroke: rgba(139, 92, 246, 0.18);
+  --field-bg: rgba(99, 102, 241, 0.1);
+  --field-hover: rgba(99, 102, 241, 0.16);
   --red: #f87171;
   color-scheme: dark;
 }
@@ -58,7 +55,7 @@ main.wide { max-width: 980px; }
   width: 52px;
   height: 52px;
   margin: 0 auto 1.1rem;
-  background: var(--primary-gradient);
+  background: var(--button-purple);
   border-radius: 12px;
   position: relative;
   transform: rotate(45deg);
@@ -75,7 +72,7 @@ main.wide { max-width: 980px; }
   content: '';
   position: absolute;
   inset: 10px;
-  background: var(--primary-gradient);
+  background: var(--button-purple);
   border-radius: 4px;
 }
 @keyframes heroLogoFloat {
@@ -87,10 +84,7 @@ main.wide { max-width: 980px; }
   font-size: 2.1rem;
   font-weight: 700;
   line-height: 1.2;
-  background: var(--primary-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--button-purple);
   animation: titleGlow 2s ease-in-out infinite alternate;
 }
 @keyframes titleGlow {
@@ -98,17 +92,6 @@ main.wide { max-width: 980px; }
   100% { filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.3)); }
 }
 .hero-subtitle { color: var(--text-secondary); font-size: .95rem; font-weight: 500; margin-top: .25rem; }
-
-/* Glas-Karte wie .tool-card */
-.card {
-  background: var(--card-glass-bg);
-  backdrop-filter: blur(8px) saturate(120%);
-  -webkit-backdrop-filter: blur(8px) saturate(120%);
-  border: 1px solid var(--card-glass-stroke);
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.08);
-}
 
 section, form { display: flex; flex-direction: column; gap: 14px; }
 
@@ -118,13 +101,7 @@ section, form { display: flex; flex-direction: column; gap: 14px; }
 #password input, #password button { width: 100%; }
 
 .state-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: rgba(139, 92, 246, 0.12);
-  border: 1px solid var(--card-glass-stroke);
+  color: var(--button-purple);
 }
 .state-icon svg, .file-icon svg, button svg {
   width: 22px;
@@ -135,17 +112,20 @@ section, form { display: flex; flex-direction: column; gap: 14px; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.state-icon svg { stroke: #a78bfa; }
+.state-icon svg {
+  width: 44px;
+  height: 44px;
+}
 
 input {
   padding: 12px 14px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(0, 0, 0, 0.45);
   color: var(--text-primary);
   font: inherit;
+  border: none;
+  background: var(--field-bg);
 }
-input:focus { outline: none; border-color: rgba(139, 92, 246, 0.6); box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2); }
+input:focus { outline: none; box-shadow: 0 0 0 2px var(--button-purple); }
 
 /* Buttons wie .btn-primary / .btn-secondary */
 .buttons { display: flex; gap: .8rem; flex-wrap: wrap; }
@@ -162,49 +142,37 @@ input:focus { outline: none; border-color: rgba(139, 92, 246, 0.6); box-shadow: 
   font-size: .92rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all .3s ease;
+  border: none;
+  transition: background .25s ease, color .25s ease;
 }
 .btn-primary {
-  border: none;
   background: var(--button-purple);
   color: #fff;
-  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
 }
 .btn-primary:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
   background: #5855eb;
 }
 .btn-secondary {
-  background: transparent;
+  background: none;
   color: var(--text-primary);
-  border: 2px solid rgba(255, 255, 255, 0.2);
 }
 .btn-secondary:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(139, 92, 246, 0.5);
-  transform: translateY(-2px);
+  color: var(--button-purple);
 }
-button:disabled { opacity: .5; cursor: default; transform: none; }
+button:disabled { opacity: .5; cursor: default; }
 
 .file {
   display: flex;
   gap: 14px;
   align-items: center;
-  padding: 14px;
-  border: 1px solid var(--card-glass-stroke);
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.35);
 }
 .file-icon {
   flex: none;
   width: 46px;
   height: 46px;
-  border-radius: 10px;
   display: grid;
   place-items: center;
-  background: var(--primary-gradient);
-  color: #fff;
+  color: var(--button-purple);
 }
 .file-text { min-width: 0; }
 .name { font-weight: 600; overflow-wrap: anywhere; line-height: 1.35; }
@@ -213,10 +181,9 @@ button:disabled { opacity: .5; cursor: default; transform: none; }
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   padding: 10px 14px;
-  border-left: 3px solid var(--accent-purple);
-  background: rgba(139, 92, 246, 0.08);
   border-radius: 6px;
   font-size: .92rem;
+  background: var(--field-bg);
 }
 
 /* Vorschau */
@@ -224,7 +191,6 @@ button:disabled { opacity: .5; cursor: default; transform: none; }
   border-radius: 10px;
   overflow: hidden;
   background: #000;
-  border: 1px solid var(--card-glass-stroke);
   display: flex;
   justify-content: center;
 }
@@ -248,15 +214,14 @@ button:disabled { opacity: .5; cursor: default; transform: none; }
   background: rgba(0, 0, 0, 0.6);
 }
 
-.progress { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
-#bar { height: 100%; width: 0; background: var(--primary-gradient); transition: width .15s; }
+.progress { height: 6px; border-radius: 3px; background: var(--field-hover); overflow: hidden; }
+#bar { height: 100%; width: 0; background: var(--button-purple); transition: width .15s; }
 
 footer { text-align: center; font-size: .78rem; max-width: 480px; margin: 0 auto; }
 
 @media (max-width: 520px) {
   main { padding-top: 40px; }
   .hero-title { font-size: 1.7rem; }
-  .card { padding: 1.1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

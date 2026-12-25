@@ -79,9 +79,6 @@ function assignSlugs(items, getName, reserved) {
   });
 }
 
-const safeColor = (value) =>
-  /^#[0-9a-f]{3,8}$/i.test(value || "") ? value : "#8b5cf6";
-
 /** Replace everything between <!-- geo:name --> and <!-- /geo:name -->. */
 function fillMarker(source, name, content) {
   const re = new RegExp(`(<!-- geo:${name} -->)[\\s\\S]*?([ \\t]*<!-- /geo:${name} -->)`);
@@ -156,10 +153,9 @@ function soundFaq(total) {
 
 function soundCardLink(sound, slug, indent) {
   return (
-    `${indent}<a class="sound-card" href="/sound/${slug}/" style="--accent: ${safeColor(sound.color || sound.colr)}">` +
-    `<span class="sound-chip"><span class="sound-icon"><i class="fa-solid fa-play" aria-hidden="true"></i></span></span>` +
-    `<span class="sound-title">${esc(sound.name)}</span>` +
-    `<span class="sound-caption">Open sound</span></a>`
+    `${indent}<a class="sound-card" href="/sound/${slug}/">` +
+    `<span class="sound-icon"><i class="fa-solid fa-play" aria-hidden="true"></i></span>` +
+    `<span class="sound-title">${esc(sound.name)}</span></a>`
   );
 }
 
@@ -380,12 +376,11 @@ function gameFaq(total) {
   ];
 }
 
-function gameCardLink(game, href, caption, indent) {
+function gameCardLink(game, href, indent) {
   return (
     `${indent}<a class="game-card" href="${esc(href)}">` +
     `<img class="game-thumb" src="/games/${esc(encodeURI(game.imgSrc))}" alt="${esc(game.title)} cover" loading="lazy">` +
-    `<div class="game-body"><div class="game-title">${esc(game.title)}</div>` +
-    `<div class="game-meta-row">${caption}</div></div></a>`
+    `<div class="game-body"><div class="game-title">${esc(game.title)}</div></div></a>`
   );
 }
 
@@ -479,7 +474,7 @@ ${jsonLd(data, "    ")}
                 <h2>More games</h2>
             </div>
             <div class="games-grid">
-${related.map(({ game: g, slug: sl }) => gameCardLink(g, `/games/${sl}/`, "Details", "                ")).join("\n")}
+${related.map(({ game: g, slug: sl }) => gameCardLink(g, `/games/${sl}/`, "                ")).join("\n")}
             </div>
         </div>
     </section>
@@ -520,7 +515,7 @@ function buildGames() {
 
   const list = games
     .map((game) =>
-      gameCardLink(game, hrefOf(game), slugOf.has(game) ? "Details" : "Play now", "                ")
+      gameCardLink(game, hrefOf(game), "                ")
     )
     .join("\n");
 

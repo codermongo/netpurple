@@ -320,16 +320,11 @@ function buildCard(sound, index) {
   card.type = "button";
   card.className = "sound-card favorite-card";
 
-  const accent = sound.color || sound.colr || "#8b5cf6";
-  card.style.setProperty("--accent", accent);
   card.style.setProperty("--delay", `${Math.min(index * 0.03, 0.6)}s`);
   card.setAttribute("aria-label", `Play ${sound.name}`);
   card.setAttribute("title", sound.name);
 
   const favoriteToggle = buildFavoriteToggle(getSoundKey(sound));
-
-  const chip = document.createElement("span");
-  chip.className = "sound-chip";
 
   const icon = document.createElement("span");
   icon.className = "sound-icon";
@@ -339,12 +334,7 @@ function buildCard(sound, index) {
   title.className = "sound-title";
   title.textContent = sound.name;
 
-  const caption = document.createElement("span");
-  caption.className = "sound-caption";
-  caption.textContent = "Tap to play";
-
-  chip.appendChild(icon);
-  card.append(favoriteToggle, chip, title, caption);
+  card.append(favoriteToggle, icon, title);
 
   const warm = () => warmSound(sound.name);
   card.addEventListener("pointerenter", warm);

@@ -9,13 +9,13 @@
     <meta name="robots" content="noindex, nofollow, noarchive">
     <meta name="author" content="NetPurple">
     <meta name="theme-color" content="#121224">
-    <link rel="stylesheet" href="../style.css?v=3b4934e2">
+    <link rel="stylesheet" href="../style.css?v=05f93b64">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="stylesheet" href="/perf.css?v=37082a29">
+    <link rel="stylesheet" href="/perf.css?v=49596e5d">
 </head>
 <body data-auth="out">
     <script>try{var d=localStorage,m=function(q){return matchMedia(q).matches},p=d.getItem('lowPowerMode')==='true'||(d.getItem('lowPowerExplicit')!=='true'&&(m('(max-width:768px)')||m('(prefers-reduced-motion:reduce)')));if(d.getItem('darkMode')==='true')document.body.classList.add('dark-mode');if(p&&(d.getItem('lowPowerMobileOnly')!=='true'||m('(max-width:768px)')))document.body.classList.add('low-power-mode');}catch(e){}</script>
@@ -30,21 +30,24 @@
 
     <canvas id="bg-particles" aria-hidden="true"></canvas>
 
-    <section class="hero" style="min-height: 25vh; padding-top: 100px;">
+    <section class="hero">
         <div class="hero-content">
+            <div class="hero-logo">
+                <div class="logo-geometric"></div>
+            </div>
             <h1 class="hero-title">Email Verification</h1>
             <p class="hero-subtitle">Confirm your email to continue</p>
         </div>
     </section>
 
-    <section class="services">
+    <section class="services" style="min-height: 0;">
         <div class="container auth-grid">
             <div class="tool-card auth-card verify-card">
                 <h2 id="verify-page-title">Please verify your email</h2>
                 <p class="verify-description" id="verify-page-description">
                     The verification email has already been sent to your inbox.
                 </p>
-                <button class="btn-secondary verify-action" id="verify-resend-btn" type="button">Resend verification email</button>
+                <button class="btn-primary verify-action" id="verify-resend-btn" type="button">Resend verification email</button>
                 <p class="verify-message" id="verify-page-message" role="status" aria-live="polite"></p>
                 <p class="verify-auto" id="verify-auto-redirect" hidden>Redirecting to netpurple.net...</p>
             </div>
@@ -52,7 +55,7 @@
     </section>
 
     <script src="../particles.js?v=a6c26a72"></script>
-    <script src="/config.js?v=13a07dde"></script>
+    <script src="/config.js?v=b0dc8365"></script>
     <script src="https://cdn.jsdelivr.net/npm/appwrite@14.0.1"></script>
     <script src="../verify.js?v=a4887854"></script>
 </body>

@@ -9,8 +9,7 @@
    ===================================================================== */
 
 /* Hintergrund-Effekte aus */
-body.low-power-mode #bg-particles,
-body.low-power-mode .hero-background {
+body.low-power-mode #bg-particles {
   display: none !important;
 }
 

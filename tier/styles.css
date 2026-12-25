@@ -5,16 +5,13 @@
 }
 
 :root {
-  --primary-gradient: linear-gradient(135deg, #8b5cf6, #3b82f6);
   --dark-bg: #000000;
   --text-primary: #ffffff;
   --text-secondary: #b0b0b0;
   --button-purple: #6366f1;
-  --card-glass-bg: rgba(12, 12, 20, 0.35);
-  --card-glass-hover: rgba(12, 12, 20, 0.42);
-  --card-glass-stroke: rgba(139, 92, 246, 0.18);
-  --shadow-soft: 0 10px 30px rgba(59, 130, 246, 0.08);
-  --shadow-strong: 0 16px 40px rgba(99, 102, 241, 0.25);
+  --field-bg: rgba(99, 102, 241, 0.1);
+  --field-hover: rgba(99, 102, 241, 0.16);
+  --surface: #0c0c14;
 }
 
 html,
@@ -59,31 +56,31 @@ main {
   z-index: 1001;
   display: inline-flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.25rem;
 }
 
 .menu-item-circle {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--card-glass-bg);
-  backdrop-filter: blur(12px) saturate(120%);
-  -webkit-backdrop-filter: blur(12px) saturate(120%);
-  border: 1px solid var(--card-glass-stroke);
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: none;
   color: var(--text-primary);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: color 0.25s ease, transform 0.25s ease;
   position: relative;
-  box-shadow: var(--shadow-soft);
+  flex-shrink: 0;
+  /* hebt die Icons ab, wenn beim Scrollen Inhalt darunter liegt */
+  filter: drop-shadow(0 0 3px var(--dark-bg)) drop-shadow(0 0 3px var(--dark-bg));
 }
 
 .menu-item-circle:hover {
-  background: var(--card-glass-hover);
+  color: var(--button-purple);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-strong);
 }
 
 .menu-item-circle .theme-icon {
@@ -121,9 +118,9 @@ body.dark-mode .menu-item-circle .moon-icon {
 .login-link {
   position: fixed;
   top: 1.5rem;
-  right: 1.5rem;
   text-decoration: none;
   z-index: 1001;
+  right: calc(1.5rem + 44px + 4px); /* links neben dem Zahnrad */
 }
 
 .hero {
@@ -148,7 +145,7 @@ body.dark-mode .menu-item-circle .moon-icon {
   width: 60px;
   height: 60px;
   margin: 0 auto;
-  background: var(--primary-gradient);
+  background: var(--button-purple);
   border-radius: 12px;
   position: relative;
   transform: rotate(45deg);
@@ -173,7 +170,7 @@ body.dark-mode .menu-item-circle .moon-icon {
   left: 10px;
   right: 10px;
   bottom: 10px;
-  background: var(--primary-gradient);
+  background: var(--button-purple);
   border-radius: 4px;
 }
 
@@ -188,12 +185,15 @@ body.dark-mode .menu-item-circle .moon-icon {
 }
 
 .hero-title {
-  font-size: 2.3rem;
+  font-size: 2.5rem;
   font-weight: 700;
-  background: var(--primary-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--button-purple);
+  animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+  0% { filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.3)); }
+  100% { filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.3)); }
 }
 
 .hero-subtitle {
@@ -253,22 +253,21 @@ body.dark-mode .menu-item-circle .moon-icon {
   width: 100%;
   padding: 12px 14px;
   border-radius: 10px;
-  border: 1px solid var(--card-glass-stroke);
-  background: rgba(12, 12, 20, 0.6);
   color: var(--text-primary);
   font-family: inherit;
   font-size: 0.95rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  border: none;
+  background: var(--field-bg);
+  transition: box-shadow 0.2s ease;
 }
 
 .search-field input::placeholder {
-  color: rgba(176, 176, 176, 0.7);
+  color: var(--text-secondary);
 }
 
 .search-field input:focus {
   outline: none;
-  border-color: rgba(139, 92, 246, 0.65);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+  box-shadow: 0 0 0 2px var(--button-purple);
 }
 
 .tool-button {
@@ -277,35 +276,46 @@ body.dark-mode .menu-item-circle .moon-icon {
   border: none;
   padding: 10px 16px;
   border-radius: 8px;
+  font-family: inherit;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
 .tool-button:hover {
   background: #5855eb;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
 }
 
 .tool-button:disabled {
-  opacity: 0.7;
-  cursor: progress;
-  transform: none;
+  opacity: 0.6;
+  cursor: default;
 }
 
 .tool-button.secondary {
-  background: rgba(99, 102, 241, 0.16);
-  border: 1px solid rgba(139, 92, 246, 0.4);
+  background: none;
   color: var(--text-primary);
-  box-shadow: none;
 }
 
 .tool-button.secondary:hover {
-  background: rgba(99, 102, 241, 0.26);
-  box-shadow: none;
+  background: none;
+  color: var(--button-purple);
+}
+
+/* Werkzeugleiste: Aktionen als Text, nichts Gefülltes über der Liste */
+.toolbar-actions .tool-button {
+  background: none;
+  color: var(--button-purple);
+  padding: 8px 10px;
+}
+
+.toolbar-actions .tool-button:first-child,
+.toolbar-actions .tool-button[hidden] + .tool-button[hidden] + .tool-button {
+  margin-left: -10px;
+}
+
+.toolbar-actions .tool-button:hover {
+  color: var(--text-primary);
 }
 
 .status {
@@ -317,11 +327,10 @@ body.dark-mode .menu-item-circle .moon-icon {
 .share-banner {
   color: var(--text-primary);
   font-size: 0.88rem;
-  background: rgba(99, 102, 241, 0.14);
-  border: 1px solid var(--card-glass-stroke);
   border-radius: 8px;
   padding: 10px 14px;
   margin-bottom: 14px;
+  background: var(--field-bg);
 }
 
 .share-banner a {
@@ -340,24 +349,16 @@ body.dark-mode .menu-item-circle .moon-icon {
 
 /* ── Tier chart ─────────────────────────────────── */
 .tier-chart {
-  border: 1px solid var(--card-glass-stroke);
-  border-radius: 12px;
-  overflow: hidden;
+  display: grid;
+  gap: 6px;
   margin-bottom: 48px;
-  background: var(--card-glass-bg);
-  backdrop-filter: blur(8px) saturate(120%);
-  -webkit-backdrop-filter: blur(8px) saturate(120%);
 }
 
 .tier-row {
   display: flex;
   align-items: stretch;
   min-height: 140px;
-  border-bottom: 1px solid var(--card-glass-stroke);
-}
-
-.tier-row:last-child {
-  border-bottom: none;
+  border-radius: 10px;
 }
 
 .tier-row-label {
@@ -370,9 +371,9 @@ body.dark-mode .menu-item-circle .moon-icon {
   font-size: 0.9rem;
   padding: 10px 8px;
   text-align: center;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
   line-height: 1.25;
   word-break: break-word;
+  border-radius: 10px;
 }
 
 .tier-row-items {
@@ -394,7 +395,6 @@ body.dark-mode .menu-item-circle .moon-icon {
   position: fixed;
   z-index: 2000;
   pointer-events: none;
-  background: rgba(14, 14, 26, 0.97);
   color: var(--text-primary);
   padding: 7px 10px;
   border-radius: 7px;
@@ -404,8 +404,8 @@ body.dark-mode .menu-item-circle .moon-icon {
   word-break: break-word;
   max-width: 220px;
   width: max-content;
-  border: 1px solid rgba(139, 92, 246, 0.35);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  background: var(--surface);
 }
 
 .card-edit-overlay {
@@ -433,30 +433,28 @@ body.dark-mode .menu-item-circle .moon-icon {
   font-size: 0.72rem;
   font-weight: 600;
   cursor: pointer;
-  border: 1px solid rgba(139, 92, 246, 0.5);
-  background: rgba(99, 102, 241, 0.28);
-  color: var(--text-primary);
+  border: none;
+  background: var(--button-purple);
+  color: #fff;
   transition: background 0.12s;
 }
 
 .card-edit-overlay-btn:hover {
-  background: rgba(99, 102, 241, 0.5);
+  background: #5855eb;
 }
 
 .card-edit-overlay-btn.delete {
-  border-color: rgba(220, 38, 38, 0.5);
-  background: rgba(220, 38, 38, 0.18);
+  background: rgba(220, 38, 38, 0.3);
   color: #fca5a5;
 }
 
 .card-edit-overlay-btn.delete:hover {
-  background: rgba(220, 38, 38, 0.38);
+  background: rgba(220, 38, 38, 0.5);
 }
 
-.tool-button.active {
-  background: rgba(99, 102, 241, 0.28);
-  border: 1px solid rgba(139, 92, 246, 0.6);
-  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.18);
+.toolbar-actions .tool-button.active {
+  background: var(--button-purple);
+  color: #fff;
 }
 
 .tier-thumb-media {
@@ -464,8 +462,7 @@ body.dark-mode .menu-item-circle .moon-icon {
   height: 136px;
   border-radius: 6px;
   overflow: hidden;
-  background: rgba(12, 12, 20, 0.6);
-  border: 1px solid rgba(139, 92, 246, 0.18);
+  background: var(--field-bg);
 }
 
 .tier-thumb-media .card-cover {
@@ -518,8 +515,7 @@ body.dark-mode .menu-item-circle .moon-icon {
 .tier-detail-heading-f       { background: #686868; color: #f0f0f0; }
 .tier-detail-heading-neg-f   { background: #383838; color: #a0a0a0; }
 .tier-detail-heading-unranked {
-  background: rgba(139, 92, 246, 0.16);
-  border: 1px solid rgba(139, 92, 246, 0.35);
+  background: var(--field-bg);
   color: var(--text-secondary);
 }
 
@@ -542,9 +538,8 @@ body.dark-mode .menu-item-circle .moon-icon {
   height: 140px;
   border-radius: 8px;
   overflow: hidden;
-  background: rgba(12, 12, 20, 0.55);
-  border: 1px solid rgba(139, 92, 246, 0.22);
   flex: 0 0 140px;
+  background: var(--field-bg);
 }
 
 .tier-detail-cover .card-cover {
@@ -590,15 +585,15 @@ body.dark-mode .menu-item-circle .moon-icon {
 }
 
 .tier-thumb.drag-insert-before {
-  box-shadow: -3px 0 0 0 rgba(139, 92, 246, 0.9);
+  box-shadow: -3px 0 0 0 var(--button-purple);
 }
 
 .tier-thumb.drag-insert-after {
-  box-shadow: 3px 0 0 0 rgba(139, 92, 246, 0.9);
+  box-shadow: 3px 0 0 0 var(--button-purple);
 }
 
 .tier-row.drag-over {
-  outline: 2px dashed rgba(139, 92, 246, 0.7);
+  outline: 2px dashed var(--button-purple);
   outline-offset: -2px;
 }
 
@@ -619,11 +614,10 @@ body.dark-mode .menu-item-circle .moon-icon {
   gap: 6px;
   font-size: 0.875rem;
   color: var(--text-primary);
-  background: rgba(12, 12, 20, 0.45);
-  border: 1px solid var(--card-glass-stroke);
   border-radius: 6px;
   padding: 5px 11px;
   line-height: 1.3;
+  background: var(--field-bg);
 }
 
 .tier-title-edit-btn {
@@ -636,17 +630,13 @@ body.dark-mode .menu-item-circle .moon-icon {
 /* ── Unranked pool ──────────────────────────────── */
 .unranked-pool {
   margin-top: 40px;
-  padding: 20px;
-  border: 1px solid var(--card-glass-stroke);
-  border-radius: 12px;
-  background: var(--card-glass-bg);
-  backdrop-filter: blur(8px) saturate(120%);
-  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  padding: 20px 0;
+  border-radius: 10px;
   transition: outline 0.15s ease;
 }
 
 .unranked-pool.drag-over {
-  outline: 2px dashed rgba(139, 92, 246, 0.7);
+  outline: 2px dashed var(--button-purple);
   outline-offset: -2px;
   background: rgba(99, 102, 241, 0.06);
 }
@@ -699,9 +689,8 @@ body.dark-mode .menu-item-circle .moon-icon {
   height: 168px;
   border-radius: 8px;
   overflow: hidden;
-  background: rgba(12, 12, 20, 0.55);
-  border: 1px solid rgba(139, 92, 246, 0.22);
   flex: 0 0 168px;
+  background: var(--field-bg);
 }
 
 .unranked-cover .card-cover {
@@ -745,80 +734,21 @@ body.dark-mode .menu-item-circle .moon-icon {
 }
 
 .anime-card {
-  background: var(--card-glass-bg);
-  backdrop-filter: blur(8px) saturate(120%);
-  -webkit-backdrop-filter: blur(8px) saturate(120%);
-  border: 1px solid var(--card-glass-stroke);
   border-radius: 10px;
   padding: 12px;
-  box-shadow: var(--shadow-soft);
-  transition: all 0.3s ease;
   display: grid;
   grid-template-columns: 118px 1fr;
   gap: 14px;
   align-items: stretch;
   min-height: 156px;
   position: relative;
-  overflow: hidden;
-}
-
-.anime-card.tier-1 {
-  border-color: rgba(239, 68, 68, 0.75);
-  background:
-    linear-gradient(90deg, rgba(239, 68, 68, 0.22) 0 10px, transparent 10px),
-    var(--card-glass-bg);
-  box-shadow: 0 12px 32px rgba(239, 68, 68, 0.24);
-}
-
-.anime-card.tier-2 {
-  border-color: rgba(234, 179, 8, 0.75);
-  background:
-    linear-gradient(90deg, rgba(234, 179, 8, 0.22) 0 10px, transparent 10px),
-    var(--card-glass-bg);
-  box-shadow: 0 12px 32px rgba(234, 179, 8, 0.24);
-}
-
-.anime-card.tier-3 {
-  border-color: rgba(34, 197, 94, 0.75);
-  background:
-    linear-gradient(90deg, rgba(34, 197, 94, 0.22) 0 10px, transparent 10px),
-    var(--card-glass-bg);
-  box-shadow: 0 12px 32px rgba(34, 197, 94, 0.24);
-}
-
-.anime-card:hover {
-  transform: translateY(-3px);
-  background: var(--card-glass-hover);
-  box-shadow: var(--shadow-strong);
-}
-
-.anime-card.tier-1:hover {
-  background:
-    linear-gradient(90deg, rgba(239, 68, 68, 0.32) 0 10px, transparent 10px),
-    var(--card-glass-hover);
-  box-shadow: 0 18px 44px rgba(239, 68, 68, 0.3);
-}
-
-.anime-card.tier-2:hover {
-  background:
-    linear-gradient(90deg, rgba(234, 179, 8, 0.32) 0 10px, transparent 10px),
-    var(--card-glass-hover);
-  box-shadow: 0 18px 44px rgba(234, 179, 8, 0.3);
-}
-
-.anime-card.tier-3:hover {
-  background:
-    linear-gradient(90deg, rgba(34, 197, 94, 0.32) 0 10px, transparent 10px),
-    var(--card-glass-hover);
-  box-shadow: 0 18px 44px rgba(34, 197, 94, 0.3);
 }
 
 .card-media {
   border-radius: 8px;
   overflow: hidden;
-  border: 1px solid rgba(139, 92, 246, 0.25);
-  background: rgba(12, 12, 20, 0.45);
   min-height: 132px;
+  background: var(--field-bg);
 }
 
 .card-cover {
@@ -834,10 +764,10 @@ body.dark-mode .menu-item-circle .moon-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(145deg, rgba(99, 102, 241, 0.35), rgba(59, 130, 246, 0.25));
-  color: #f8fafc;
   font-weight: 700;
   font-size: 2rem;
+  background: var(--field-hover);
+  color: var(--button-purple);
 }
 
 .card-body {
@@ -872,25 +802,21 @@ body.dark-mode .menu-item-circle .moon-icon {
 .score-pill {
   padding: 5px 10px;
   border-radius: 999px;
-  background: rgba(99, 102, 241, 0.2);
-  border: 1px solid rgba(99, 102, 241, 0.35);
   font-size: 0.82rem;
   white-space: nowrap;
+  background: var(--field-hover);
 }
 
 .anime-card.tier-1 .score-pill {
   background: rgba(239, 68, 68, 0.22);
-  border-color: rgba(239, 68, 68, 0.48);
 }
 
 .anime-card.tier-2 .score-pill {
   background: rgba(234, 179, 8, 0.22);
-  border-color: rgba(234, 179, 8, 0.48);
 }
 
 .anime-card.tier-3 .score-pill {
   background: rgba(34, 197, 94, 0.22);
-  border-color: rgba(34, 197, 94, 0.48);
 }
 
 .card-meta {
@@ -925,25 +851,23 @@ body.dark-mode .menu-item-circle .moon-icon {
 }
 
 .card-action-btn {
-  background: rgba(12, 12, 20, 0.45);
-  border: 1px solid var(--card-glass-stroke);
   color: var(--text-primary);
   border-radius: 8px;
   padding: 5px 9px;
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  border: none;
+  background: var(--field-bg);
+  transition: background 0.2s ease;
 }
 
 .card-action-btn:hover {
-  transform: translateY(-1px);
-  background: rgba(99, 102, 241, 0.2);
+  background: var(--field-hover);
 }
 
 .card-action-btn.delete {
-  border-color: rgba(239, 68, 68, 0.45);
-  color: #fecaca;
+  color: #f87171;
 }
 
 .card-action-btn.delete:hover {
@@ -953,16 +877,12 @@ body.dark-mode .menu-item-circle .moon-icon {
 .card-action-btn:disabled {
   opacity: 0.6;
   cursor: progress;
-  transform: none;
 }
 
 .empty-state {
-  border: 1px dashed var(--card-glass-stroke);
-  border-radius: 10px;
   padding: 26px 18px;
   color: var(--text-secondary);
   text-align: center;
-  background: var(--card-glass-bg);
 }
 
 body.modal-open {
@@ -977,8 +897,7 @@ body.modal-open {
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.8);
 }
 
 .edit-overlay:not([hidden]) {
@@ -987,11 +906,9 @@ body.modal-open {
 
 .edit-modal {
   width: min(620px, 100%);
-  background: rgba(12, 12, 20, 0.92);
-  border: 1px solid var(--card-glass-stroke);
   border-radius: 12px;
-  box-shadow: var(--shadow-strong);
-  padding: 16px;
+  background: var(--surface);
+  padding: 22px;
 }
 
 .edit-title {
@@ -1028,19 +945,18 @@ body.modal-open {
   width: 100%;
   padding: 10px 11px;
   border-radius: 8px;
-  border: 1px solid var(--card-glass-stroke);
-  background: rgba(12, 12, 20, 0.7);
   color: var(--text-primary);
   font-family: inherit;
   font-size: 0.92rem;
+  border: none;
+  background: var(--field-bg);
 }
 
 .edit-field input:focus,
 .edit-field select:focus,
 .edit-field textarea:focus {
   outline: none;
-  border-color: rgba(139, 92, 246, 0.65);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
+  box-shadow: 0 0 0 2px var(--button-purple);
 }
 
 .required-note {
@@ -1071,27 +987,22 @@ body.modal-open {
 }
 
 .tool-button.danger-btn {
-  background: rgba(220, 38, 38, 0.2);
-  border: 1px solid rgba(220, 38, 38, 0.45);
-  color: #fca5a5;
-  box-shadow: none;
+  background: none;
+  color: #f87171;
 }
 
 .tool-button.danger-btn:hover {
-  background: rgba(220, 38, 38, 0.38);
-  transform: translateY(-1px);
+  background: rgba(220, 38, 38, 0.18);
 }
 
 .title-suggestions {
   position: relative;
   margin-top: 6px;
-  background: rgba(12, 12, 20, 0.96);
-  border: 1px solid var(--card-glass-stroke);
   border-radius: 10px;
-  box-shadow: var(--shadow-strong);
   overflow-y: auto;
   overflow-x: hidden;
   max-height: 220px;
+  background: var(--field-bg);
 }
 
 .title-suggestion-btn {
@@ -1107,13 +1018,9 @@ body.modal-open {
   cursor: pointer;
 }
 
-.title-suggestion-btn + .title-suggestion-btn {
-  border-top: 1px solid rgba(139, 92, 246, 0.18);
-}
-
 .title-suggestion-btn:hover,
 .title-suggestion-btn:focus-visible {
-  background: rgba(99, 102, 241, 0.22);
+  background: var(--field-hover);
   outline: none;
 }
 
@@ -1123,8 +1030,7 @@ body.modal-open {
   flex: 0 0 auto;
   border-radius: 6px;
   object-fit: cover;
-  border: 1px solid rgba(139, 92, 246, 0.35);
-  background: rgba(12, 12, 20, 0.65);
+  background: var(--field-bg);
 }
 
 .title-suggestion-name {
@@ -1211,20 +1117,18 @@ body.modal-open {
 }
 
 .export-fieldset {
-  border: 1px solid var(--card-glass-stroke);
-  border-radius: 8px;
-  padding: 10px 12px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  border: none;
 }
 
 .export-fieldset legend {
   font-size: 0.8rem;
   color: var(--text-secondary);
-  padding: 0 4px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  padding: 0 0 8px;
 }
 
 .export-radio-label {
@@ -1254,9 +1158,7 @@ body.dark-mode {
   --dark-bg: #ffffff;
   --text-primary: #000000;
   --text-secondary: #4a4a4a;
-  --card-glass-bg: rgba(255, 255, 255, 0.85);
-  --card-glass-hover: rgba(255, 255, 255, 0.95);
-  --card-glass-stroke: rgba(139, 92, 246, 0.15);
+  --surface: #ffffff;
   background: #ffffff;
 }
 
@@ -1264,13 +1166,10 @@ body.dark-mode #bg-particles {
   opacity: 0.3;
 }
 
-body.dark-mode .search-field input {
-  background: rgba(255, 255, 255, 0.9);
-  color: #000000;
-}
-
-body.dark-mode .search-field input::placeholder {
-  color: rgba(74, 74, 74, 0.7);
+body.dark-mode .tool-button.danger-btn,
+body.dark-mode .card-action-btn.delete,
+body.dark-mode .edit-error {
+  color: #dc2626;
 }
 
 @media (max-width: 768px) {
@@ -1343,11 +1242,7 @@ body.dark-mode .search-field input::placeholder {
   }
 
   .toolbar-actions {
-    width: 100%;
-  }
-
-  .tool-button {
-    width: 100%;
+    flex-wrap: wrap;
   }
 
   .theme-toggle-container {
@@ -1357,12 +1252,7 @@ body.dark-mode .search-field input::placeholder {
 
   .login-link {
     top: 1rem;
-    right: 1rem;
-  }
-
-  .menu-item-circle {
-    width: 48px;
-    height: 48px;
+    right: calc(1rem + 44px + 4px);
   }
 
   .anime-card {
@@ -1434,64 +1324,6 @@ body.dark-mode .search-field input::placeholder {
    User-Tierlists — Einstiegskarte + Erstell-Dialog
    ===================================================================== */
 
-/* 4. Karte auf /tier/ */
-.tools-grid .create-card {
-  grid-column: 1 / -1;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 14px;
-  text-align: left;
-  padding: 1.15rem 1.35rem;
-  border: 1px dashed rgba(139, 92, 246, 0.45);
-  border-radius: 12px;
-  background: var(--card-glass-bg);
-  color: var(--text-primary);
-  font-family: inherit;
-  cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-}
-
-.tools-grid .create-card:hover {
-  transform: translateY(-3px);
-  border-style: solid;
-  border-color: rgba(99, 102, 241, 0.55);
-  background: var(--card-glass-hover);
-}
-
-.tools-grid .create-card:focus-visible {
-  outline: 2px solid var(--button-purple);
-  outline-offset: 2px;
-}
-
-.create-card > i {
-  flex: 0 0 44px;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  font-size: 1.35rem;
-  color: var(--button-purple);
-  border-radius: 10px;
-  background: rgba(99, 102, 241, 0.12);
-}
-
-.create-card__text {
-  display: grid;
-  gap: 2px;
-}
-
-.create-card__text strong {
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.create-card__text small {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-}
-
 /* Dialog */
 .create-modal {
   width: min(560px, 100%);
@@ -1527,30 +1359,33 @@ body.dark-mode .search-field input::placeholder {
   gap: 8px;
   padding: 18px 10px;
   border-radius: 10px;
-  border: 1px solid var(--card-glass-stroke);
-  background: rgba(12, 12, 20, 0.55);
   color: var(--text-primary);
   font-family: inherit;
   font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+  border: none;
+  background: none;
+  transition: color 0.35s ease;
 }
 
 .create-cat i {
-  font-size: 1.5rem;
   color: var(--button-purple);
+  font-size: 2.2rem;
+  transition: transform 0.25s ease;
 }
 
 .create-cat:hover {
-  border-color: rgba(139, 92, 246, 0.55);
-  background: var(--card-glass-hover);
-  transform: translateY(-2px);
+  color: var(--button-purple);
+}
+
+.create-cat:hover i,
+.create-cat:focus-visible i {
+  transform: translateY(-3px) scale(1.12);
 }
 
 .create-cat.is-selected {
-  border-color: var(--button-purple);
-  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
+  background: var(--field-bg);
 }
 
 .tier-chip-row {
@@ -1562,37 +1397,35 @@ body.dark-mode .search-field input::placeholder {
 .tier-chip {
   padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid var(--card-glass-stroke);
-  background: rgba(12, 12, 20, 0.6);
   color: var(--text-secondary);
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  border: none;
+  background: var(--field-bg);
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .tier-chip:hover {
-  border-color: rgba(139, 92, 246, 0.55);
+  background: var(--field-hover);
 }
 
 .tier-chip.is-on {
   background: var(--button-purple);
-  border-color: var(--button-purple);
   color: #fff;
 }
 
 .seg-toggle {
   display: inline-flex;
-  border: 1px solid var(--card-glass-stroke);
   border-radius: 8px;
   overflow: hidden;
   width: fit-content;
+  background: var(--field-bg);
 }
 
 .seg-toggle button {
   padding: 8px 18px;
-  background: rgba(12, 12, 20, 0.6);
   color: var(--text-secondary);
   border: none;
   font-family: inherit;
@@ -1600,6 +1433,7 @@ body.dark-mode .search-field input::placeholder {
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
+  background: none;
 }
 
 .seg-toggle button.is-on {
@@ -1625,18 +1459,17 @@ body.dark-mode .search-field input::placeholder {
   display: grid;
   place-items: center;
   border-radius: 8px;
-  border: 1px solid var(--card-glass-stroke);
-  background: rgba(12, 12, 20, 0.6);
   color: var(--text-secondary);
   font-size: 1.15rem;
   line-height: 1;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  border: none;
+  background: none;
+  transition: color 0.15s ease;
 }
 
 .create-close:hover {
-  background: var(--card-glass-hover);
-  color: var(--text-primary);
+  color: var(--button-purple);
 }
 
 /* Dialog: Mini-Vorschau der Tierlist */
@@ -1644,9 +1477,8 @@ body.dark-mode .search-field input::placeholder {
   display: grid;
   gap: 2px;
   margin-top: 8px;
-  padding: 4px;
   border-radius: 8px;
-  background: rgba(12, 12, 20, 0.6);
+  padding: 4px 0;
 }
 
 .tl-preview.is-empty {
@@ -1675,7 +1507,7 @@ body.dark-mode .search-field input::placeholder {
 .tl-preview-row > i {
   flex: 1;
   border-radius: 3px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--field-bg);
 }
 
 .tl-pr-best > span  { background: #000;     color: #ef4444; box-shadow: inset 0 0 0 1px #ef4444; }
@@ -1711,7 +1543,6 @@ body.dark-mode .search-field input::placeholder {
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  text-decoration: underline;
 }
 
 .linklike:hover {
@@ -1725,7 +1556,8 @@ body.dark-mode .search-field input::placeholder {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 14px;
+  max-width: 780px;
+  margin: 0 auto 14px;
 }
 
 .my-lists-count {
@@ -1737,6 +1569,7 @@ body.dark-mode .search-field input::placeholder {
   display: grid;
   gap: 12px;
   max-width: 780px;
+  margin: 0 auto;
 }
 
 .my-lists-empty {
@@ -1750,12 +1583,7 @@ body.dark-mode .search-field input::placeholder {
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
-  padding: 14px 16px;
-  border: 1px solid var(--card-glass-stroke);
-  border-radius: 12px;
-  background: var(--card-glass-bg);
-  backdrop-filter: blur(8px) saturate(120%);
-  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  padding: 10px 0;
 }
 
 .my-list-card__name {
@@ -1764,6 +1592,7 @@ body.dark-mode .search-field input::placeholder {
   font-weight: 600;
   color: var(--text-primary);
   text-decoration: none;
+  transition: color 0.35s ease;
 }
 
 .my-list-card__name:hover {
@@ -1793,9 +1622,8 @@ body.dark-mode .search-field input::placeholder {
   display: inline-block;
   padding: 2px 9px;
   border-radius: 999px;
-  border: 1px solid var(--card-glass-stroke);
-  background: rgba(99, 102, 241, 0.12);
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--text-primary);
+  background: var(--field-bg);
+  color: var(--button-purple);
 }

@@ -5,7 +5,7 @@
    - anon  → localStorage
    - eingeloggt → Appwrite-Tabelle user_config (Server gewinnt beim Login)
 
-   Panel: Zahnrad-Button oben rechts unter dem User-/Login-Button.
+   Panel: Zahnrad-Button oben rechts, der User-/Login-Button sitzt links daneben.
    Feuert document-Event "np:configchange" für particles.js & Co.
 
    Einbinden auf JEDER Seite, nach dem Appwrite-Web-SDK:
@@ -60,10 +60,12 @@
 
   /* ---------- styles (injected so every page gets them) ---------- */
   var CSS = [
-    ".np-cfg-gear{position:fixed;top:calc(1.5rem + 56px + 12px);right:1.5rem;z-index:1001}",
-    ".np-cfg-panel{position:fixed;top:calc(1.5rem + 134px);right:1.5rem;z-index:1002;width:264px;max-width:calc(100vw - 3rem);padding:16px 18px;border-radius:16px;",
+    ".np-cfg-gear{position:fixed;top:1.5rem;right:1.5rem;z-index:1001}",
+    ".np-cfg-panel{position:fixed;top:calc(1.5rem + 44px + 10px);right:1.5rem;z-index:1002;width:264px;max-width:calc(100vw - 3rem);padding:16px 18px;border-radius:16px;",
     "background:var(--card-glass-bg,rgba(12,12,20,0.85));backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%);",
     "border:1px solid var(--card-glass-stroke,rgba(139,92,246,0.25));color:var(--text-primary,#fff);font-size:.9rem}",
+    // ohne Glas-Unschärfe (Performance Mode) braucht das Panel eine deckende Fläche
+    "body.low-power-mode .np-cfg-panel{background:var(--dark-bg,#0a0a0a)}",
     ".np-cfg-panel[hidden]{display:none}",
     ".np-cfg-title{font-weight:700;margin-bottom:6px}",
     ".np-cfg-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}",
@@ -76,7 +78,8 @@
     ".np-switch>span::before{content:'';position:absolute;top:2px;left:2px;width:calc(var(--sw-h) - 4px);height:calc(var(--sw-h) - 4px);border-radius:50%;background:#fff;transition:transform .25s ease}",
     ".np-switch input:checked + span{background:var(--button-purple,#6366f1)}",
     ".np-switch input:checked + span::before{transform:translateX(calc(var(--sw-w) - var(--sw-h)))}",
-    ".np-switch input:focus-visible + span{outline:2px solid var(--button-purple,#6366f1);outline-offset:2px}"
+    ".np-switch input:focus-visible + span{outline:2px solid var(--button-purple,#6366f1);outline-offset:2px}",
+    "@media (max-width:768px){.np-cfg-gear{top:1rem;right:1rem}.np-cfg-panel{top:calc(1rem + 44px + 10px)}}"
   ].join("");
 
   (function injectCSS() {

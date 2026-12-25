@@ -54,6 +54,7 @@ netpurple/
 ├── index.html        # Homepage
 ├── 404.html          # Not-found page
 ├── style.css         # Global styles
+├── resources.css     # Shared styles for /list and /tools
 ├── particles.js      # Background particle effect
 ├── auth.js           # Appwrite auth helper
 ├── menu.js           # Shared nav/menu logic

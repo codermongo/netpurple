@@ -2,8 +2,8 @@
   margin: 2rem auto;
   width: 56px;
   height: 56px;
-  border: 4px solid rgba(255, 255, 255, 0.12);
-  border-top-color: var(--accent-purple);
+  border: 4px solid var(--field-hover);
+  border-top-color: var(--button-purple);
   border-radius: 50%;
   animation: spin 0.9s linear infinite;
 }

@@ -5,16 +5,12 @@
 }
 
 :root {
-  --primary-gradient: linear-gradient(135deg, #8b5cf6, #3b82f6);
   --dark-bg: #000000;
   --text-primary: #ffffff;
   --text-secondary: #b0b0b0;
   --button-purple: #6366f1;
-  --card-glass-bg: rgba(12, 12, 20, 0.35);
-  --card-glass-hover: rgba(12, 12, 20, 0.42);
-  --card-glass-stroke: rgba(139, 92, 246, 0.18);
-  --shadow-soft: 0 10px 30px rgba(59, 130, 246, 0.08);
-  --shadow-strong: 0 16px 40px rgba(99, 102, 241, 0.25);
+  --field-bg: rgba(99, 102, 241, 0.1);
+  --field-hover: rgba(99, 102, 241, 0.16);
 }
 
 html,
@@ -46,7 +42,7 @@ main {
   z-index: 1;
 }
 
-/* ── fixed circle buttons ─────────────────────────── */
+/* ── Icon-Buttons ohne Kreis ─────────────────────────── */
 .theme-toggle-container {
   position: fixed;
   top: 1.5rem;
@@ -54,32 +50,31 @@ main {
   z-index: 1001;
   display: inline-flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.25rem;
 }
 
 .menu-item-circle {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--card-glass-bg);
-  backdrop-filter: blur(12px) saturate(120%);
-  -webkit-backdrop-filter: blur(12px) saturate(120%);
-  border: 1px solid var(--card-glass-stroke);
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: none;
   color: var(--text-primary);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
-  position: relative;
-  box-shadow: var(--shadow-soft);
+  font-size: 1.1rem;
   text-decoration: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+  position: relative;
+  flex-shrink: 0;
+  /* hebt die Icons ab, wenn beim Scrollen Inhalt darunter liegt */
+  filter: drop-shadow(0 0 3px var(--dark-bg)) drop-shadow(0 0 3px var(--dark-bg));
 }
 
 .menu-item-circle:hover {
-  background: var(--card-glass-hover);
+  color: var(--button-purple);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-strong);
 }
 
 .menu-item-circle .theme-icon {
@@ -109,6 +104,13 @@ body.dark-mode .menu-item-circle .moon-icon {
   transform: translate(-50%, -50%);
 }
 
+@media (max-width: 768px) {
+  .theme-toggle-container {
+    top: 1rem;
+    left: 1rem;
+  }
+}
+
 /* ── hero ─────────────────────────────────────────── */
 .hero {
   min-height: 10vh;
@@ -132,7 +134,7 @@ body.dark-mode .menu-item-circle .moon-icon {
   width: 60px;
   height: 60px;
   margin: 0 auto;
-  background: var(--primary-gradient);
+  background: var(--button-purple);
   border-radius: 12px;
   position: relative;
   transform: rotate(45deg);
@@ -157,7 +159,7 @@ body.dark-mode .menu-item-circle .moon-icon {
   left: 10px;
   right: 10px;
   bottom: 10px;
-  background: var(--primary-gradient);
+  background: var(--button-purple);
   border-radius: 4px;
 }
 
@@ -172,12 +174,15 @@ body.dark-mode .menu-item-circle .moon-icon {
 }
 
 .hero-title {
-  font-size: 2.3rem;
+  font-size: 2.5rem;
   font-weight: 700;
-  background: var(--primary-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--button-purple);
+  animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+  0% { filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.3)); }
+  100% { filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.3)); }
 }
 
 .hero-subtitle {
@@ -225,6 +230,7 @@ body.dark-mode .menu-item-circle .moon-icon {
   width: min(300px, 74vw);
   aspect-ratio: 1;
   margin: 4px 0 16px;
+  overflow: hidden; /* Ecken des gedrehten SVG ragen sonst auf dem Handy heraus */
 }
 
 .gauge__svg {
@@ -249,19 +255,7 @@ body.dark-mode .menu-item-circle .moon-icon {
 .gauge__fill {
   stroke: var(--button-purple);
   stroke-dashoffset: 471.2;
-  transition: stroke-dashoffset 0.28s ease, stroke 0.28s ease;
-}
-
-.gauge.is-dl .gauge__fill {
-  stroke: var(--button-purple);
-}
-
-.gauge.is-ul .gauge__fill {
-  stroke: #3b82f6;
-}
-
-.gauge.is-ping .gauge__fill {
-  stroke: #a855f7;
+  transition: stroke-dashoffset 0.28s ease;
 }
 
 .gauge__center {
@@ -302,28 +296,22 @@ body.dark-mode .menu-item-circle .moon-icon {
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
   font-family: inherit;
+  transition: background 0.25s ease;
 }
 
 .tool-button:hover {
   background: #5855eb;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
 }
 
 .tool-button:disabled {
   opacity: 0.7;
   cursor: progress;
-  transform: none;
 }
 
 .speed-start.is-running {
   background: rgba(220, 38, 38, 0.2);
-  border: 1px solid rgba(220, 38, 38, 0.45);
-  color: #fca5a5;
-  box-shadow: none;
+  color: #f87171;
 }
 
 .results {
@@ -346,11 +334,6 @@ body.dark-mode .menu-item-circle .moon-icon {
   align-items: center;
   gap: 3px;
   padding: 14px 8px;
-  border: 1px solid var(--card-glass-stroke);
-  border-radius: 12px;
-  background: var(--card-glass-bg);
-  backdrop-filter: blur(8px) saturate(120%);
-  -webkit-backdrop-filter: blur(8px) saturate(120%);
 }
 
 .result-card__label {
@@ -367,6 +350,7 @@ body.dark-mode .menu-item-circle .moon-icon {
   font-size: 1.5rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  transition: color 0.35s ease;
 }
 
 .result-card__unit {
@@ -374,9 +358,8 @@ body.dark-mode .menu-item-circle .moon-icon {
   color: var(--text-secondary);
 }
 
-.result-card.is-active {
-  border-color: rgba(139, 92, 246, 0.55);
-  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.18);
+.result-card.is-active .result-card__value {
+  color: var(--button-purple);
 }
 
 .arw {
@@ -388,11 +371,11 @@ body.dark-mode .menu-item-circle .moon-icon {
 }
 
 .arw.down {
-  border-top: 7px solid #8b5cf6;
+  border-top: 7px solid var(--button-purple);
 }
 
 .arw.up {
-  border-bottom: 7px solid #3b82f6;
+  border-bottom: 7px solid var(--button-purple);
 }
 
 .speed-meta {
@@ -415,14 +398,15 @@ body.dark-mode {
   --dark-bg: #ffffff;
   --text-primary: #000000;
   --text-secondary: #4a4a4a;
-  --card-glass-bg: rgba(255, 255, 255, 0.85);
-  --card-glass-hover: rgba(255, 255, 255, 0.95);
-  --card-glass-stroke: rgba(139, 92, 246, 0.15);
   background: #ffffff;
 }
 
 body.dark-mode #bg-particles {
   opacity: 0.3;
+}
+
+body.dark-mode .speed-start.is-running {
+  color: #dc2626;
 }
 
 body.dark-mode .auth-gate {

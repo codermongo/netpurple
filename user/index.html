@@ -9,13 +9,13 @@
     <meta name="robots" content="noindex, nofollow, noarchive">
     <meta name="author" content="NetPurple">
     <meta name="theme-color" content="#121224">
-    <link rel="stylesheet" href="../style.css?v=3b4934e2">
+    <link rel="stylesheet" href="../style.css?v=05f93b64">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="stylesheet" href="/perf.css?v=37082a29">
+    <link rel="stylesheet" href="/perf.css?v=49596e5d">
     <style>
         .account-stage {
             position: relative;
@@ -28,32 +28,16 @@
         }
         .account-card [hidden] { display: none !important; }
         .account-card {
-            width: min(460px, 100%);
-            padding: 2.2rem 2rem 1.6rem;
-            background: var(--card-glass-bg);
-            backdrop-filter: blur(8px) saturate(120%);
-            -webkit-backdrop-filter: blur(8px) saturate(120%);
-            border: 1px solid var(--card-glass-stroke);
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.08);
+            width: min(440px, 100%);
         }
 
         /* Kopf: Avatar, Name, Mail, Status */
         .account-head { text-align: center; margin-bottom: 1.4rem; }
-        .account-logo {
-            width: 44px;
-            height: 44px;
-            display: block;
-            margin: 0 auto 0.6rem;
-        }
         .account-head h1 {
             font-size: 1.5rem;
             font-weight: 700;
             margin-bottom: 0.25rem;
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            color: var(--button-purple);
             overflow-wrap: anywhere;
         }
         .account-mail {
@@ -65,23 +49,16 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            margin-top: 0.6rem;
-            padding: 3px 10px;
-            border-radius: 999px;
-            font-size: 0.75rem;
+            margin-top: 0.4rem;
+            font-size: 0.78rem;
             font-weight: 600;
-            border: 1px solid var(--card-glass-stroke);
             color: var(--text-secondary);
         }
         .account-pill[data-state="verified"] {
             color: #4ade80;
-            border-color: rgba(74, 222, 128, 0.35);
-            background: rgba(74, 222, 128, 0.1);
         }
         .account-pill[data-state="unverified"] {
             color: #f0717a;
-            border-color: rgba(240, 113, 122, 0.35);
-            background: rgba(240, 113, 122, 0.1);
         }
 
         /* Hinweis: E-Mail nicht bestätigt */
@@ -96,12 +73,7 @@
         }
 
         /* Aufklapp-Liste */
-        .account-rows {
-            border: 1px solid var(--card-glass-stroke);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        .account-row + .account-row { border-top: 1px solid var(--card-glass-stroke); }
+        .account-rows { display: grid; gap: 2px; }
         .row-head {
             width: 100%;
             display: flex;
@@ -110,6 +82,7 @@
             padding: 14px 16px;
             background: transparent;
             border: none;
+            border-radius: 10px;
             color: var(--text-primary);
             font-family: inherit;
             font-size: 0.9rem;
@@ -117,10 +90,9 @@
             cursor: pointer;
             transition: background 0.2s ease;
         }
-        .row-head:hover,
-        .row-head[aria-expanded="true"] { background: rgba(139, 92, 246, 0.08); }
-        .row-head:focus-visible { outline: 2px solid rgba(139, 92, 246, 0.6); outline-offset: -2px; }
-        .row-icon { width: 18px; text-align: center; color: #8b5cf6; flex-shrink: 0; }
+        .row-head:hover { background: var(--field-bg); }
+        .row-head:focus-visible { outline: 2px solid var(--button-purple); outline-offset: -2px; }
+        .row-icon { width: 18px; text-align: center; color: var(--button-purple); flex-shrink: 0; }
         .row-label { font-weight: 600; width: 72px; flex-shrink: 0; }
         .row-value {
             flex: 1;
@@ -139,7 +111,6 @@
         .row-head[aria-expanded="true"] .row-action { color: var(--text-secondary); }
         .row-body {
             padding: 4px 16px 16px;
-            background: rgba(139, 92, 246, 0.04);
             animation: accountFade 0.2s ease;
         }
         .row-body[hidden] { display: none; }
@@ -199,8 +170,6 @@
         .row-actions .primary:disabled {
             opacity: 0.45;
             cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
         }
 
         .account-card .form-feedback { min-height: 0; font-size: 0.82rem; }
@@ -254,7 +223,6 @@
         @keyframes accountFade { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
 
         @media (max-width: 420px) {
-            .account-card { padding: 1.8rem 1.1rem 1.3rem; }
             .row-head { flex-wrap: wrap; row-gap: 2px; padding: 12px 14px; }
             .row-value { order: 3; flex-basis: 100%; padding-left: 30px; }
             .row-label { flex: 1; }
@@ -286,7 +254,9 @@
     <main class="account-stage">
         <div class="account-card" id="account-card" data-loading="true">
             <header class="account-head" aria-live="polite">
-                <img class="account-logo" src="/logo.png" alt="NetPurple">
+                <div class="hero-logo">
+                    <div class="logo-geometric"></div>
+                </div>
                 <h1 id="account-title">Account</h1>
                 <p class="account-mail" id="account-mail">Loading...</p>
                 <span class="account-pill" id="account-pill" hidden></span>
@@ -412,7 +382,7 @@
     </main>
 
     <script src="../particles.js?v=a6c26a72"></script>
-    <script src="/config.js?v=13a07dde"></script>
+    <script src="/config.js?v=b0dc8365"></script>
     <script src="https://cdn.jsdelivr.net/npm/appwrite@14.0.1"></script>
     <script src="user.js?v=4e6ceafa"></script>
 </body>

@@ -28,127 +28,68 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=c2d99623" />
+    <link rel="stylesheet" href="styles.css?v=093e7984" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <style>
-      .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 20px;
-      }
-
-      .services {
-        padding: 20px 0 60px 0;
-        background: transparent;
-        min-height: 45vh;
-        display: flex;
-        align-items: center;
+      /* Wie die Startseite: Icon + Titel sind der Link, keine Kacheln */
+      .tier-hub {
         position: relative;
         z-index: 1;
-      }
-
-      .tools-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.5rem;
-        max-width: 900px;
-        margin-left: auto;
-        margin-right: auto;
-        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem 1.5rem;
+        max-width: 1030px;
+        margin: 0 auto;
+        padding: 40px 20px 60px;
       }
 
       .tool-card {
-        background: var(--card-glass-bg);
-        backdrop-filter: blur(8px) saturate(120%);
-        -webkit-backdrop-filter: blur(8px) saturate(120%);
-        border: 1px solid var(--card-glass-stroke);
-        border-radius: 12px;
-        padding: 1.5rem;
+        flex: 0 0 calc((100% - 3rem) / 3);
+        padding: 1.25rem 1.5rem;
+        background: none;
+        border: none;
+        color: var(--text-primary);
+        font-family: inherit;
         text-align: center;
-        transition: all 0.3s ease;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        box-shadow: 0 10px 30px rgba(59, 130, 246, 0.08);
+        text-decoration: none;
+        cursor: pointer;
       }
 
-      .tool-card::before,
-      .tool-card:hover::before,
-      .tool-card:active::before,
-      .tool-card:focus-visible::before {
-        content: none;
-      }
-
-      .tool-card:hover {
-        transform: translateY(-5px);
-        border-color: rgba(99, 102, 241, 0.35);
-        background: var(--card-glass-hover);
-        box-shadow: 0 14px 36px rgba(99, 102, 241, 0.18);
-      }
-
-      .tool-card:active {
-        transform: none;
-        box-shadow: 0 10px 30px rgba(59, 130, 246, 0.08);
+      .tool-card:focus-visible {
+        outline: 2px solid var(--button-purple);
+        outline-offset: 2px;
+        border-radius: 10px;
       }
 
       .tool-icon {
-        font-size: 2rem;
+        display: block;
+        font-size: 3.55rem;
+        line-height: 1.6;
         margin-bottom: 0.8rem;
         color: var(--button-purple);
-        transition: transform 0.3s ease;
+        transition: transform 0.25s ease;
       }
 
-      .tool-card:hover .tool-icon { transform: scale(1.1); }
+      .tool-card:hover .tool-icon,
+      .tool-card:focus-visible .tool-icon { transform: translateY(-3px) scale(1.12); }
 
-      .tool-card h3 {
+      .tool-title {
         font-size: 1.1rem;
-        margin-bottom: 0.8rem;
-        color: var(--text-primary);
         font-weight: 600;
         line-height: 1.3;
+        transition: color 0.35s ease;
       }
 
-      .tool-card p {
-        color: var(--text-secondary);
-        margin-bottom: 1rem;
-        line-height: 1.4;
-        font-size: 0.8rem;
-        flex-grow: 1;
-      }
-
-      .tool-button {
-        background: var(--button-purple);
-        color: white;
-        border: none;
-        padding: 8px 16px;
-        border-radius: 6px;
-        font-size: 0.8rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        text-decoration: none;
-        display: inline-block;
-        margin-top: auto;
-      }
-
-      .tool-button:hover {
-        background: #5855eb;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 15px rgba(99, 102, 241, 0.3);
-      }
+      .tool-card:hover .tool-title { color: var(--button-purple); }
 
       @media (max-width: 768px) {
-        .services { min-height: auto; padding: 20px 0 40px 0; }
-        .tools-grid {
-          grid-template-columns: 1fr;
-          gap: 0.8rem;
-        }
-        .tool-card { padding: 1.2rem; }
+        .tier-hub { gap: 0.25rem; padding-top: 20px; }
+        .tool-card { flex-basis: calc(50% - 0.25rem); padding: 1rem 0.5rem; }
       }
     </style>
-    <link rel="stylesheet" href="/perf.css?v=37082a29">
+    <link rel="stylesheet" href="/perf.css?v=49596e5d">
   </head>
   <body>
     <script>try{var d=localStorage,m=function(q){return matchMedia(q).matches},p=d.getItem('lowPowerMode')==='true'||(d.getItem('lowPowerExplicit')!=='true'&&(m('(max-width:768px)')||m('(prefers-reduced-motion:reduce)')));if(d.getItem('darkMode')==='true')document.body.classList.add('dark-mode');if(p&&(d.getItem('lowPowerMobileOnly')!=='true'||m('(max-width:768px)')))document.body.classList.add('low-power-mode');}catch(e){}</script>
@@ -197,52 +138,35 @@
           <div class="logo-geometric"></div>
         </div>
         <h1 class="hero-title">Tierlists</h1>
-        <div class="hero-buttons">
-          <button type="button" class="tool-button secondary" onclick="window.location.href='/tier/me'">
-            <i class="fa-solid fa-layer-group" aria-hidden="true"></i> Meine Listen
-          </button>
-        </div>
       </div>
     </section>
 
-    <section class="services">
-      <div class="container">
-        <div class="tools-grid">
-          <div class="tool-card">
-            <div class="tool-icon"><i class="fa-solid fa-tv" aria-hidden="true"></i></div>
-            <h3>Anime</h3>
-            <p>Browse and rank our anime collection.</p>
-            <button class="tool-button" onclick="window.location.href='/tier/anime'">View Anime List</button>
-          </div>
-
-          <div class="tool-card">
-            <div class="tool-icon"><i class="fa-solid fa-film" aria-hidden="true"></i></div>
-            <h3>Series</h3>
-            <p>Browse and rank our series collection.</p>
-            <button class="tool-button" onclick="window.location.href='/tier/series'">View Series List</button>
-          </div>
-
-          <div class="tool-card">
-            <div class="tool-icon"><i class="fa-solid fa-gamepad" aria-hidden="true"></i></div>
-            <h3>Games</h3>
-            <p>Browse and rank our games collection.</p>
-            <button class="tool-button" onclick="window.location.href='/tier/games'">View Games List</button>
-          </div>
-
-          <button type="button" class="tool-card create-card" data-tierlist-create aria-label="Eigene Tierlist erstellen">
-            <i class="fa-solid fa-plus" aria-hidden="true"></i>
-            <span class="create-card__text">
-              <strong>Eigene Tierlist erstellen</strong>
-              <small>Anime, Games, Serien oder Hardware &mdash; dein Ranking, deine Tiers.</small>
-            </span>
-          </button>
-        </div>
-      </div>
-    </section>
+    <main class="tier-hub">
+      <a class="tool-card" href="/tier/anime">
+        <span class="tool-icon"><i class="fa-solid fa-tv" aria-hidden="true"></i></span>
+        <span class="tool-title">Anime</span>
+      </a>
+      <a class="tool-card" href="/tier/series">
+        <span class="tool-icon"><i class="fa-solid fa-film" aria-hidden="true"></i></span>
+        <span class="tool-title">Series</span>
+      </a>
+      <a class="tool-card" href="/tier/games">
+        <span class="tool-icon"><i class="fa-solid fa-gamepad" aria-hidden="true"></i></span>
+        <span class="tool-title">Games</span>
+      </a>
+      <a class="tool-card" href="/tier/me">
+        <span class="tool-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+        <span class="tool-title">Meine Listen</span>
+      </a>
+      <button type="button" class="tool-card" data-tierlist-create>
+        <span class="tool-icon"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
+        <span class="tool-title">Eigene Tierlist erstellen</span>
+      </button>
+    </main>
 
     <script src="../particles.js?v=a6c26a72"></script>
     <script src="https://cdn.jsdelivr.net/npm/appwrite@14.0.1"></script>
-    <script src="/config.js?v=13a07dde"></script>
+    <script src="/config.js?v=b0dc8365"></script>
     <script src="create.js?v=15dfd891"></script>
   </body>
 </html>

@@ -286,11 +286,7 @@ function buildCard(game) {
   title.className = "game-title";
   title.textContent = game.title;
 
-  const meta = document.createElement("div");
-  meta.className = "game-meta-row";
-  meta.textContent = "Play now";
-
-  body.append(title, meta);
+  body.append(title);
   link.append(favoriteToggle, thumb, body);
 
   return link;

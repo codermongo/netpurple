@@ -10,7 +10,7 @@
     <meta name="author" content="NetPurple">
     <link rel="canonical" href="https://netpurple.net/login/">
     <meta name="theme-color" content="#121224">
-    <link rel="stylesheet" href="../style.css?v=3b4934e2">
+    <link rel="stylesheet" href="../style.css?v=05f93b64">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@
     <meta name="twitter:description" content="Sign in or create your NetPurple account.">
     <meta name="twitter:image" content="https://netpurple.net/logo.png">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="stylesheet" href="/perf.css?v=37082a29">
+    <link rel="stylesheet" href="/perf.css?v=49596e5d">
     <style>
         .login-stage {
             position: relative;
@@ -39,30 +39,14 @@
             padding: 24px 16px;
         }
         .login-card {
-            width: min(380px, 100%);
-            padding: 2.4rem 2.2rem 1.8rem;
-            background: var(--card-glass-bg);
-            backdrop-filter: blur(8px) saturate(120%);
-            -webkit-backdrop-filter: blur(8px) saturate(120%);
-            border: 1px solid var(--card-glass-stroke);
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.08);
+            width: min(340px, 100%);
             text-align: center;
-        }
-        .login-logo {
-            width: 44px;
-            height: 44px;
-            display: block;
-            margin: 0 auto 0.6rem;
         }
         .login-card h1 {
             font-size: 1.5rem;
             font-weight: 700;
             margin-bottom: 0.4rem;
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            color: var(--button-purple);
         }
         .login-sub {
             color: var(--text-secondary);
@@ -89,10 +73,10 @@
             font-size: 0.92rem;
             font-weight: 500;
             color: var(--text-primary);
-            transition: all 0.3s ease;
+            background: var(--field-bg);
             margin-bottom: 1rem;
         }
-        .login-card .oauth-btn:hover { color: var(--text-primary); }
+        .login-card .oauth-btn:hover { color: var(--text-primary); background: var(--field-hover); }
         .login-card .verify-panel {
             margin: 0 0 1rem;
             text-align: left;
@@ -151,7 +135,9 @@
 
     <main class="login-stage">
         <div class="login-card" id="login-panel">
-            <img class="login-logo" src="/logo.png" alt="NetPurple">
+            <div class="hero-logo">
+                <div class="logo-geometric"></div>
+            </div>
 
             <section class="auth-view" id="login-view">
                 <h1>Sign in</h1>
@@ -209,7 +195,7 @@
     </main>
 
     <script src="../particles.js?v=a6c26a72"></script>
-    <script src="/config.js?v=13a07dde"></script>
+    <script src="/config.js?v=b0dc8365"></script>
     <script src="https://cdn.jsdelivr.net/npm/appwrite@14.0.1"></script>
     <script src="../auth.js?v=11f3203a"></script>
 </body>
