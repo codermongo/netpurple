@@ -1,79 +1,5 @@
 'use strict';
-// NetPurple Send: Datei laden, hier im Browser entschlüsseln, ansehen oder speichern.
-// Krypto-Beschreibung: siehe Kopf von purple_send.py (gleich in der App, send_crypto.dart).
-
-const PurpleSend = (() => {
-  const enc = new TextEncoder();
-
-  function b64decode(s) {
-    s = s.replace(/-/g, '+').replace(/_/g, '/');
-    s += '='.repeat((4 - (s.length % 4)) % 4);
-    const bin = atob(s);
-    const out = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-    return out;
-  }
-
-  function b64encode(bytes) {
-    let bin = '';
-    for (const b of bytes) bin += String.fromCharCode(b);
-    return btoa(bin);
-  }
-
-  async function hmac(keyBytes, label) {
-    const key = await crypto.subtle.importKey('raw', keyBytes, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-    return new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(label)));
-  }
-
-  async function aesCtr(keyBytes, iv, data) {
-    const key = await crypto.subtle.importKey('raw', keyBytes, 'AES-CTR', false, ['decrypt']);
-    return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-CTR', counter: iv, length: 64 }, key, data));
-  }
-
-  /** Passwort -> {wrap, auth} (PBKDF2-HMAC-SHA512, 32 Byte, dann zwei HMAC-Ableitungen). */
-  async function passwordKeys(password, saltB64, iterations) {
-    const base = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
-    const master = new Uint8Array(await crypto.subtle.deriveBits(
-      { name: 'PBKDF2', hash: 'SHA-512', salt: b64decode(saltB64), iterations }, base, 256));
-    return { wrap: await hmac(master, 'purple-send/wrap'), auth: await hmac(master, 'purple-send/auth') };
-  }
-
-  /**
-   * Fragment -> Datei-Schlüssel k. Mit Passwort: "p" + base64url(k XOR wrap), also 44 Zeichen. Ohne Passwort sind es
-   * 43 Zeichen, und auch die können mit "p" beginnen: darum zählt die Länge mit.
-   */
-  function fileKey(fragment, wrap) {
-    fragment = fragment.replace(/=+$/, '');
-    if (fragment.length === 44 && fragment.startsWith('p')) {
-      if (!wrap) throw new Error('Passwort nötig');
-      const wrapped = b64decode(fragment.slice(1));
-      if (wrapped.length !== 32) throw new Error('Link unvollständig');
-      return wrapped.map((b, i) => b ^ wrap[i]);
-    }
-    const k = b64decode(fragment);
-    if (k.length !== 32) throw new Error('Link unvollständig');
-    return k;
-  }
-
-  async function decryptMeta(k, metaB64, metaIvB64) {
-    const metaKey = await hmac(k, 'purple-send/meta');
-    const plain = await aesCtr(metaKey, b64decode(metaIvB64), b64decode(metaB64));
-    return JSON.parse(new TextDecoder().decode(plain));
-  }
-
-  /** Chiffrat prüfen (SHA-256 aus dem Matrix-Event) und entschlüsseln. */
-  async function decryptFile(k, meta, cipher) {
-    const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', cipher));
-    if (b64encode(hash).replace(/=+$/, '') !== meta.sha256.replace(/=+$/, '')) {
-      throw new Error('Prüfsumme stimmt nicht – Datei beschädigt oder falscher Link');
-    }
-    return aesCtr(k, b64decode(meta.iv), cipher);
-  }
-
-  return { b64decode, b64encode, passwordKeys, fileKey, decryptMeta, decryptFile };
-})();
-
-if (typeof module !== 'undefined') module.exports = PurpleSend;
+// NetPurple Send: Datei laden, hier im Browser entschlüsseln, ansehen oder speichern. Krypto: crypto.js.
 
 if (typeof document !== 'undefined') {
   const $ = (id) => document.getElementById(id);
@@ -119,7 +45,7 @@ if (typeof document !== 'undefined') {
   /** Was der Browser hier zeigen kann: image | video | audio | pdf | text | null. */
   function previewKind() {
     const m = mimeOf();
-    const bytes = meta.size || (opened && opened.size) || 0;
+    const bytes = meta.size ?? (opened && opened.size) ?? 0;
     if (/^image\/(png|jpeg|gif|webp|avif|bmp|svg\+xml|x-icon|vnd\.microsoft\.icon)$/.test(m)) return 'image';
     if (m.startsWith('video/')) {
       return document.createElement('video').canPlayType(m) || m === 'video/quicktime' ? 'video' : null;
@@ -170,7 +96,7 @@ if (typeof document !== 'undefined') {
   }
 
   function renderDetails() {
-    const bits = [size(meta.size || opened.size), `bis ${date(opened.expires)}`];
+    const bits = [size(meta.size ?? opened.size), `bis ${date(opened.expires)}`];
     if (blob) {
       bits.push('geladen');
     } else if (opened.remaining != null) {
@@ -246,22 +172,55 @@ if (typeof document !== 'undefined') {
     }
   });
 
-  async function fetchWithProgress(url, total) {
+  /** Lädt die Datei und ruft onData mit jedem Teil auf, wie er ankommt. */
+  async function download(url, total, onData) {
     const resp = await fetch(url, { cache: 'no-store' });
     if (!resp.ok) await json(resp);
     const reader = resp.body.getReader();
-    const out = new Uint8Array(total);
     let got = 0;
     for (;;) {
       const { done, value } = await reader.read();
       if (done) break;
-      if (got + value.length > out.length) throw new Error('Datei größer als erwartet');
-      out.set(value, got);
+      if (got + value.length > total) throw new Error('Datei größer als erwartet');
+      await onData(value, got);
       got += value.length;
-      $('bar').style.width = `${Math.round((got / total) * 100)}%`;
+      $('bar').style.width = `${total ? Math.round((got / total) * 100) : 100}%`;
     }
     if (got !== total) throw new Error('Download unvollständig – bitte erneut versuchen');
-    return out;
+  }
+
+  /** Datei aus dem Chat: ganz laden, Prüfsumme prüfen, dann entschlüsseln. */
+  async function loadChatFile(url, total) {
+    const cipher = new Uint8Array(total);
+    await download(url, total, (part, at) => cipher.set(part, at));
+    status('Wird entschlüsselt …');
+    return [await PurpleSend.decryptFile(k, meta, cipher)];
+  }
+
+  /** Gast-Datei (v2): Stück für Stück entschlüsseln, damit auch große Dateien in den Speicher passen. */
+  async function loadGuestFile(url, total) {
+    if (PurpleSend.cipherSize(meta.size) !== total) throw new Error('Datei ist beschädigt');
+    const key = await PurpleSend.chunkKey(k);
+    const count = PurpleSend.chunkCount(meta.size);
+    const buffer = new Uint8Array(Math.min(total, PurpleSend.CHUNK + PurpleSend.TAG));
+    const parts = [];
+    let filled = 0;
+    let got = 0;
+    await download(url, total, async (part) => {
+      for (let at = 0; at < part.length;) {
+        const n = Math.min(part.length - at, buffer.length - filled);
+        buffer.set(part.subarray(at, at + n), filled);
+        filled += n;
+        at += n;
+        got += n;
+        if (filled === buffer.length || got === total) {
+          // Als Blob kann der Browser das Stück auf die Platte auslagern
+          parts.push(new Blob([await PurpleSend.decryptChunk(key, parts.length, count, buffer.subarray(0, filled))]));
+          filled = 0;
+        }
+      }
+    });
+    return parts;
   }
 
   const status = (text, isError = false) => {
@@ -281,10 +240,9 @@ if (typeof document !== 'undefined') {
     $('bar').style.width = '0';
     status('Wird geladen …');
     const o = await openSend();
-    const cipher = await fetchWithProgress(`${api}/file?t=${encodeURIComponent(o.ticket)}`, o.size);
-    status('Wird entschlüsselt …');
-    const plain = await PurpleSend.decryptFile(k, meta, cipher);
-    blob = new Blob([plain], { type: mimeOf() });
+    const load = meta.v === 2 ? loadGuestFile : loadChatFile;
+    const plain = await load(`${api}/file?t=${encodeURIComponent(o.ticket)}`, o.size);
+    blob = new Blob(plain, { type: mimeOf() });
     opened = { ...o, remaining: o.remaining == null ? null : o.remaining - 1 };
     $('progress').hidden = true;
     status('');

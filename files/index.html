@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- NetPurple Files: Upload mit Gastpass-Code aus der Purple App. Verschlüsselt wird hier im Browser; gespeichert vom Dienst purple-send (/send/api/guest/…), der Link führt auf /send/s/<id>. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#121224">
+<meta name="darkreader-lock">
+<title>NetPurple Files</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/send/static/send.css?v=3">
+<link rel="stylesheet" href="files.css?v=1">
+<script src="/send/static/crypto.js?v=1" defer></script>
+<script src="files.js?v=1" defer></script>
+<script src="/particles.js?v=a6c26a72" defer></script>
+</head>
+<body>
+<canvas id="bg-particles" aria-hidden="true"></canvas>
+
+<main id="main">
+  <header class="hero">
+    <div class="logo-geometric" aria-hidden="true"></div>
+    <h1 class="hero-title">NetPurple Files</h1>
+    <p class="hero-subtitle">Datei hochladen und per Link teilen</p>
+  </header>
+
+  <div class="card">
+    <form id="step-code">
+      <label for="code">Gib deinen Code ein. Er gilt für eine Datei.</label>
+      <input id="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="12" placeholder="•••••" required>
+      <button type="submit" id="code-button" class="btn-primary">Weiter</button>
+      <p class="error" id="code-error" role="alert" hidden></p>
+    </form>
+
+    <form id="step-file" hidden>
+      <input id="file" type="file" class="visually-hidden">
+      <label id="drop" for="file">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 20h16"/></svg>
+        <span id="file-name" class="name">Datei auswählen oder hierher ziehen</span>
+        <span id="file-info" class="dim"></span>
+      </label>
+
+      <div id="options" hidden>
+        <label class="row"><span>Verfügbar für</span><select id="lifetime"></select></label>
+        <label class="row"><span>Downloads</span>
+          <select id="downloads">
+            <option value="">Unbegrenzt</option>
+            <option>1</option><option>3</option><option>5</option><option>10</option><option>25</option>
+          </select>
+        </label>
+        <label class="row"><span>Passwort</span><input id="pw" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="Optional"></label>
+      </div>
+      <button type="submit" id="upload-button" class="btn-primary" disabled>Hochladen</button>
+      <p class="error" id="file-error" role="alert" hidden></p>
+    </form>
+
+    <section id="step-upload" hidden>
+      <div class="name" id="upload-name"></div>
+      <div class="progress" id="progress" role="progressbar" aria-label="Upload" aria-valuemin="0" aria-valuemax="100"><div id="bar"></div></div>
+      <p class="dim" id="upload-status"></p>
+      <button type="button" id="cancel" class="btn-secondary">Abbrechen</button>
+    </section>
+
+    <section id="step-done" hidden>
+      <div class="name" id="done-name"></div>
+      <textarea id="link" readonly rows="3" aria-label="Link zur Datei"></textarea>
+      <div class="buttons">
+        <button type="button" id="copy" class="btn-primary">Link kopieren</button>
+        <button type="button" id="share" class="btn-secondary" hidden>Teilen</button>
+      </div>
+      <p class="dim" id="done-info"></p>
+      <p class="dim">Kopiere den Link jetzt. Er lässt sich später nicht noch einmal anzeigen.</p>
+    </section>
+  </div>
+
+  <footer class="dim">Die Datei wird auf deinem Gerät verschlüsselt. Der Schlüssel steht nur im Link, NetPurple kennt ihn nicht.</footer>
+</main>
+</body>
+</html>
